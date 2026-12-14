@@ -1,0 +1,29 @@
+name: Morgonbrev
+
+on:
+  schedule:
+    # 08:15 svensk tid. Två tider pga sommar-/vintertid; bot.py kör bara rätt slot.
+    - cron: "15 6 * * *"   # sommartid (CEST, UTC+2)
+    - cron: "15 7 * * *"   # vintertid (CET, UTC+1)
+  workflow_dispatch: {}     # gör att du kan starta manuellt från GitHub
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python bot.py
+        env:
+          CRON_SCHEDULE: ${{ github.event.schedule }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}

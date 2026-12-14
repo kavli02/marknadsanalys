@@ -1,0 +1,4 @@
+anthropic>=0.116.0
+yfinance>=0.2.50
+markdown>=3.6
+python-dateutil>=2.9

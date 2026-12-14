@@ -1,0 +1,10 @@
+# Mina bevakade aktier
+# En aktie per rad. Skriv bolagets namn och (valfritt) Yahoo Finance-symbol efter ett |
+# Symbolen ger exakta kurssiffror. Svenska aktier slutar på .ST, t.ex. VOLV-B.ST
+# Rader som börjar med # ignoreras. Ta bort # framför en rad för att aktivera den.
+#
+# Exempel:
+# Volvo B | VOLV-B.ST
+# Ericsson B | ERIC-B.ST
+# Investor B | INVE-B.ST
+# Nvidia | NVDA
