@@ -4,7 +4,8 @@
 # Rader som börjar med # ignoreras. Ta bort # framför en rad för att aktivera den.
 #
 # Exempel:
-# Volvo B | VOLV-B.ST
+ Volvo B | VOLV-B.ST
 # Ericsson B | ERIC-B.ST
 # Investor B | INVE-B.ST
-# Nvidia | NVDA
+ Nvidia | NVDA
+Saab B | SAAB-B.ST
